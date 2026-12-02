@@ -1,0 +1,14 @@
+node_modules
+.next
+out
+.env*.local
+npm-debug.log*
+.DS_Store
+# Firebase security config — kept out of the repo by request.
+# The deployed copy of record lives in the Firebase console (Firestore -> Rules).
+firestore.rules
+
+# Firebase service-account keys — never commit these
+*serviceAccount*.json
+*adminsdk*.json
+*firebase*credentials*.json

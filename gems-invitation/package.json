@@ -1,0 +1,18 @@
+{
+  "name": "gems-invitation",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "firebase-admin": "^14.3.0",
+    "next": "14.2.5",
+    "nodemailer": "^9.0.5",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  }
+}

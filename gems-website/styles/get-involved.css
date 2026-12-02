@@ -1,0 +1,153 @@
+/* Scoped styles for the Get Involved page — prefixed with #gi-page.
+   Ported from the page's design handoff. The site nav above it is styled
+   globally in styles/globals.css, so the handoff's own top bar is gone and
+   everything sticky sits below the 85px site header. */
+#gi-page{
+  --bg:#020a1b;--card1:#0c1a3d;--card2:#06112b;--edge:rgba(130,150,190,.22);
+  --gold:#DCC495;--gold2:#F3E2BE;--goldbtn:linear-gradient(180deg,#FBF3E1 0%,#F1E0BC 55%,#E4CB9A 100%);
+  --head:#eef2f8;--ink:#cdd6e6;--mute:#7f8ca3;--faint:#6f7f99;
+  --sans:"Helvetica Neue",Helvetica,Arial,"Liberation Sans",sans-serif;
+  --navh:85px;
+  background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+#gi-page .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+#gi-page h1,#gi-page h2,#gi-page h3{letter-spacing:-.01em}
+
+/* hero */
+#gi-page .hero{background:radial-gradient(ellipse 70% 60% at 50% 0%,#152a5c 0%,#0a1838 40%,var(--bg) 100%);text-align:center;padding:calc(var(--navh) + 50px) 0 70px;border-bottom:1px solid rgba(130,150,190,.12)}
+#gi-page .hero img{width:min(240px,62vw);margin:0 auto}
+#gi-page .kick,#gi-page .eyebrow{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);font-weight:700}
+#gi-page .hero .kick{margin-top:22px;color:#e7edf7;letter-spacing:.34em}
+#gi-page .hero h1{color:var(--head);font-weight:700;font-size:clamp(36px,6vw,62px);line-height:1.08;margin:14px 0 18px}
+#gi-page .hl{color:var(--gold2)}
+#gi-page .hero p{font-size:clamp(17px,2.1vw,20px);line-height:1.65;color:var(--ink);max-width:720px;margin:0 auto}
+#gi-page .hero p b{color:var(--gold2)}
+#gi-page .cta{display:inline-block;margin-top:30px;background:var(--goldbtn);color:#1a1206;font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;padding:17px 36px;border-radius:40px;box-shadow:0 8px 30px rgba(228,203,154,.4)}
+
+/* sections */
+#gi-page section.block{padding:64px 0 10px}
+#gi-page .eyebrow{display:block;margin-bottom:12px}
+#gi-page .eyebrow:after{content:"";display:block;width:40px;height:2px;background:var(--gold2);margin-top:14px;border-radius:2px}
+#gi-page h2.sec{color:var(--head);font-size:clamp(28px,4vw,40px);font-weight:700;line-height:1.15;margin:0 0 10px}
+#gi-page .sub{color:var(--ink);font-size:17px;margin:0 0 28px}
+#gi-page .card,#gi-page .qa{background:linear-gradient(180deg,var(--card1),var(--card2));border:1px solid var(--edge);border-radius:14px}
+#gi-page .faq{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+#gi-page .qa{padding:24px 22px}
+#gi-page .qa .q{color:#fff;font-size:18px;font-weight:700;line-height:1.3}
+#gi-page .qa .q:before{content:"◆";display:block;color:var(--gold);font-size:12px;margin-bottom:12px}
+#gi-page .qa .a{font-size:14.5px;color:var(--ink);margin-top:10px}
+#gi-page .qa .a b{color:var(--gold2);font-weight:700}
+#gi-page .steps{display:flex;flex-direction:column;max-width:640px;margin-top:28px}
+#gi-page .step{display:flex;gap:22px;align-items:flex-start;padding:0 0 30px;position:relative}
+#gi-page .step:not(:last-child):after{content:"";position:absolute;left:25px;top:56px;bottom:6px;width:2px;background:linear-gradient(180deg,#DCC495,rgba(220,196,149,.15))}
+#gi-page .num{flex:none;width:52px;height:52px;border-radius:50%;background:var(--goldbtn);color:#1a1206;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;box-shadow:0 6px 22px rgba(228,203,154,.35)}
+#gi-page .step b{display:block;font-size:21px;color:#fff;margin:4px 0}
+#gi-page .step span{color:var(--ink);font-size:16px}
+
+/* zero */
+#gi-page .zero{text-align:center;margin:70px auto 10px;padding:56px 22px 60px;border-top:1px solid rgba(130,150,190,.14);border-bottom:1px solid rgba(130,150,190,.14);background:radial-gradient(ellipse 60% 70% at 50% 40%,rgba(243,226,190,.10),transparent 70%)}
+#gi-page .zero .big{font-size:clamp(84px,17vw,190px);font-weight:700;line-height:.9;letter-spacing:-.04em;background:linear-gradient(180deg,#FDF6E6 0%,#F3E2BE 45%,#DFC593 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 10px 40px rgba(243,226,190,.25))}
+#gi-page .zero .l1{margin-top:14px;font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:#e7edf7;font-weight:700}
+#gi-page .zero h3{margin:22px 0 10px;font-size:clamp(28px,4.2vw,42px);font-weight:700;color:var(--head);line-height:1.15}
+#gi-page .zero p{max-width:560px;margin:0 auto;font-size:17px;color:var(--ink)}
+#gi-page .zero .bigrow{display:flex;align-items:center;justify-content:center;gap:clamp(6px,1.4vw,16px)}
+#gi-page .zero .usd{font-size:clamp(84px,17vw,190px);font-weight:700;line-height:.9;color:#E5243B;filter:drop-shadow(0 8px 34px rgba(229,36,59,.45))}
+
+/* goal chips */
+#gi-page .chips{position:sticky;top:var(--navh);z-index:5;background:rgba(2,10,27,.96);backdrop-filter:blur(6px);padding:12px 0;border-bottom:1px solid rgba(130,150,190,.12);margin-top:56px}
+#gi-page .chips .row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+#gi-page .chips .row::-webkit-scrollbar{display:none}
+#gi-page .chips a{flex:none;display:flex;align-items:center;font-size:12px;font-weight:700;color:#fff;padding:8px 14px;border-radius:30px;white-space:nowrap;border:1px solid var(--edge)}
+
+/* sdg */
+#gi-page .sdg{margin:38px 0;scroll-margin-top:calc(var(--navh) + 70px);border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+#gi-page .sdgh{display:flex;align-items:center;gap:16px;padding:18px 22px;color:#fff}
+#gi-page .sdgh .n{flex:none;font-size:42px;font-weight:700;line-height:1;color:#fff;min-width:44px}
+#gi-page .sdgh .tag{font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:#fff;opacity:.9;font-weight:700}
+#gi-page .sdgh .nm{font-size:22px;font-weight:700;color:#fff;line-height:1.25}
+#gi-page .prob{background:#fff;padding:16px 22px 18px;font-size:15.5px;color:#23293a;border-bottom:1px solid #ece6da}
+#gi-page .prob b{color:#B08D57;font-weight:700;letter-spacing:.26em;font-size:10.5px;text-transform:uppercase;display:block;margin-bottom:4px}
+#gi-page .items{display:grid;grid-template-columns:1fr 1fr;background:#fff}
+#gi-page .item{padding:24px 22px;display:flex;flex-direction:column;gap:8px;transition:background .2s;background:#fff}
+#gi-page .item + .item{border-left:1px solid #ece6da}
+#gi-page .item .t{font-size:24px;font-weight:700;line-height:1.2;color:#0d1d3a;letter-spacing:-.005em}
+#gi-page .item .d{font-size:16px;color:#23293a;line-height:1.5;font-weight:500}
+#gi-page .item .w,#gi-page .item .g{font-size:12.5px;color:#a3a8b2}
+#gi-page .item .w{margin-top:2px}
+#gi-page .buy{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:14px;flex-wrap:wrap}
+#gi-page .price{font-size:28px;font-weight:700;color:#B08D57}
+#gi-page .price small{font-size:13px;color:#666d7c;font-weight:400}
+#gi-page .qty{display:flex;align-items:center;border:1.5px solid #DCC495;border-radius:30px;overflow:hidden;background:#fff}
+#gi-page .qty button{width:44px;height:44px;border:0;background:transparent;color:#B08D57;font-size:22px;cursor:pointer;font-family:var(--sans)}
+#gi-page .qty button:hover{background:rgba(220,196,149,.12)}
+#gi-page .qty output{min-width:36px;text-align:center;font-size:17px;font-weight:700;color:#0d1d3a}
+#gi-page .item.on{background:#fbf5e8}
+#gi-page .item.on .qty{background:var(--goldbtn);border-color:transparent}
+#gi-page .item.on .qty button,#gi-page .item.on .qty output{color:#1a1206}
+@media (max-width:720px){
+  #gi-page .items{grid-template-columns:1fr}
+  #gi-page .item + .item{border-left:0;border-top:1px solid #ece6da}
+}
+
+/* cart bar */
+#gi-page .bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(6,17,43,.97);border-top:1px solid rgba(220,196,149,.45);color:#fff;padding:14px 0 calc(14px + env(safe-area-inset-bottom,0px));transform:translateY(110%);transition:transform .3s;box-shadow:0 -10px 40px rgba(0,0,0,.5)}
+#gi-page .bar.show{transform:none}
+#gi-page .bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#gi-page .bar .tot{font-size:15px;color:var(--ink)}
+#gi-page .bar .tot b{font-size:26px;color:var(--gold2);margin-left:6px}
+#gi-page .bar button{background:var(--goldbtn);color:#1a1206;border:0;font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:15px 26px;border-radius:30px;cursor:pointer;font-family:var(--sans)}
+
+/* summary */
+#gi-page #summary{padding:64px 0 140px;background:radial-gradient(ellipse 80% 60% at 50% 0%,#0d1f4a 0%,var(--bg) 70%);border-top:1px solid rgba(130,150,190,.12);scroll-margin-top:var(--navh)}
+#gi-page .card{padding:28px}
+#gi-page .empty{color:var(--mute);font-size:16px;margin:0}
+#gi-page table{width:100%;border-collapse:collapse;font-size:15px;color:#fff}
+#gi-page td{padding:13px 6px;border-bottom:1px solid var(--edge);vertical-align:top}
+#gi-page td.r{text-align:right;white-space:nowrap}
+#gi-page td.r b{color:var(--gold2)}
+#gi-page td .s{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}
+#gi-page .totals{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px}
+#gi-page .tbox{flex:1;min-width:170px;background:#020a1b;border:1px solid var(--edge);color:var(--mute);border-radius:12px;padding:18px;text-align:center;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;font-weight:700}
+#gi-page .tbox b{display:block;font-size:36px;color:var(--gold2);line-height:1.15;letter-spacing:0;margin-bottom:4px}
+#gi-page .form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
+#gi-page .form label{display:block}
+#gi-page .form input,#gi-page .form textarea{width:100%;padding:14px 15px;border:1px solid var(--edge);border-radius:10px;font:inherit;font-size:15px;background:#020a1b;color:#fff}
+#gi-page .form input::placeholder,#gi-page .form textarea::placeholder{color:var(--faint)}
+#gi-page .form input:focus,#gi-page .form textarea:focus{outline:none;border-color:var(--gold)}
+#gi-page .form input[aria-invalid="true"]{border-color:#E5243B}
+#gi-page .form .err{display:block;color:#ff8a96;font-size:12.5px;margin-top:6px}
+#gi-page .form .full{grid-column:1/-1}
+#gi-page .form textarea{min-height:90px;resize:vertical}
+#gi-page .form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media (max-width:620px){#gi-page .form{grid-template-columns:1fr}}
+#gi-page .send{margin-top:18px;display:flex;gap:12px;flex-wrap:wrap}
+#gi-page .send button{background:var(--goldbtn);color:#1a1206;border:0;font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;padding:17px 32px;border-radius:30px;cursor:pointer;font-family:var(--sans);box-shadow:0 8px 26px rgba(228,203,154,.3)}
+#gi-page .send button:disabled{opacity:.6;cursor:progress}
+#gi-page .send button.ghost{background:transparent;border:1px solid var(--edge);color:#e7edf7;box-shadow:none}
+#gi-page .note{font-size:13px;color:var(--mute);margin-top:14px;font-style:italic}
+#gi-page .alert{margin-top:16px;padding:12px 16px;border-radius:10px;background:rgba(229,36,59,.12);border:1px solid rgba(229,36,59,.4);color:#ffd0d5;font-size:14px}
+#gi-page .done{text-align:center;padding:12px 4px}
+#gi-page .done .tick{width:64px;height:64px;margin:0 auto 18px;border-radius:50%;background:var(--goldbtn);color:#1a1206;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700}
+#gi-page .done h3{color:var(--head);font-size:clamp(24px,3.4vw,32px);font-weight:700;margin:0 0 10px}
+#gi-page .done p{max-width:540px;margin:0 auto 10px;font-size:16px}
+#gi-page .done p b{color:var(--gold2)}
+
+/* footer */
+#gi-page footer{background:var(--bg);color:var(--mute);text-align:center;font-size:13px;padding:44px 20px calc(110px + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(130,150,190,.12)}
+#gi-page footer img{width:70px;display:block;margin:0 auto 16px}
+#gi-page footer a{color:var(--gold2);font-weight:700}
+#gi-page footer .tl{display:block;margin-top:12px;letter-spacing:.3em;text-transform:uppercase;font-size:11px}
+
+/* The site nav keeps the site's own type, not this page's. */
+#gi-page header.nav{font-family:'Montserrat',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;line-height:normal}
+#gi-page .hero h1{max-width:none}
+/* The site's global .sec and .card are different things with the same names. */
+#gi-page h2.sec{padding:0}
+#gi-page .card{position:static;transition:none}
+#gi-page .card:hover{transform:none;box-shadow:none;border-color:var(--edge)}
+#gi-page .step{background:none;border:0;border-radius:0}
+#gi-page .num{border:0;padding:0;min-width:0}
+/* The site's .chips is a wrapping flex row; this one is a scrolling strip. */
+#gi-page .chips{display:block;gap:0}
+#gi-page .chips .wrap{min-width:0}

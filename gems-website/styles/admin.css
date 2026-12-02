@@ -1,0 +1,669 @@
+/* ---------------------------------------------------------------------------
+   Admin console.
+
+   Everything here is scoped under `.gadmin` so it cannot leak into the public
+   pages, which share the same global stylesheet bundle. The palette comes from
+   the custom properties already defined in globals.css, so the console reads as
+   part of the same site rather than a bolted-on tool.
+   --------------------------------------------------------------------------- */
+
+.gadmin {
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background:
+    radial-gradient(80% 60% at 20% 0%, rgba(212, 175, 55, 0.07) 0%, rgba(6, 9, 18, 0) 60%),
+    linear-gradient(180deg, #070b18, #05070f 60%);
+}
+
+.gadmin code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.92em;
+  color: var(--gold-soft);
+  background: rgba(212, 175, 55, 0.08);
+  border-radius: 4px;
+  padding: 1px 5px;
+}
+
+/* ---- shared controls ---------------------------------------------------- */
+
+.gadmin-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  padding: 13px 20px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.gadmin-btn:hover:not(:disabled) {
+  border-color: var(--line-gold);
+  transform: translateY(-1px);
+}
+.gadmin-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.gadmin-btn-gold {
+  border: none;
+  color: #14100a;
+  background: var(--gold-grad);
+  box-shadow: 0 10px 26px rgba(212, 175, 55, 0.22);
+}
+.gadmin-btn-ghost {
+  color: var(--muted);
+}
+.gadmin-btn-danger {
+  color: #ff9b9b;
+  border-color: rgba(255, 107, 107, 0.28);
+}
+.gadmin-btn-danger:hover:not(:disabled) {
+  border-color: rgba(255, 107, 107, 0.6);
+  background: rgba(255, 107, 107, 0.08);
+}
+.gadmin-btn-sm {
+  width: auto;
+  padding: 8px 14px;
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.gadmin-alert,
+.gadmin-error {
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 13px;
+  line-height: 1.55;
+  margin-bottom: 18px;
+}
+.gadmin-alert {
+  border: 1px solid var(--line-gold);
+  background: rgba(212, 175, 55, 0.07);
+  color: var(--gold-soft);
+}
+.gadmin-error {
+  border: 1px solid rgba(255, 107, 107, 0.35);
+  background: rgba(255, 107, 107, 0.08);
+  color: #ffb3b3;
+}
+
+/* ---- login -------------------------------------------------------------- */
+
+.gadmin-login {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.gadmin-login-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 40px 34px 30px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: linear-gradient(160deg, rgba(20, 30, 64, 0.5), rgba(10, 16, 38, 0.42));
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+  text-align: center;
+}
+
+/* Larger than the nav lockup — on the login card the logo is the hero, not a
+   masthead sitting beside navigation. */
+.gadmin-login-logo {
+  height: 72px;
+  width: auto;
+  margin-bottom: 24px;
+  filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.5));
+}
+
+.gadmin-login-card h1 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  background: var(--gold-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: var(--gold);
+}
+
+.gadmin-login-sub {
+  color: var(--muted-2);
+  font-size: 13px;
+  margin: 8px 0 26px;
+}
+
+.gadmin-login-note {
+  color: var(--muted-2);
+  font-size: 11.5px;
+  line-height: 1.6;
+  margin-top: 22px;
+}
+
+.gadmin-field {
+  display: block;
+  text-align: left;
+  margin-bottom: 15px;
+}
+.gadmin-field > span {
+  display: block;
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+  margin-bottom: 7px;
+}
+.gadmin-field input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: rgba(5, 8, 18, 0.6);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  transition: 0.2s;
+}
+.gadmin-field input:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.14);
+}
+.gadmin-field input:disabled {
+  opacity: 0.55;
+}
+
+.gadmin-or {
+  position: relative;
+  margin: 22px 0 16px;
+  color: var(--muted-2);
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.gadmin-or::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--line);
+}
+.gadmin-or span {
+  position: relative;
+  padding: 0 12px;
+  background: #0a1024;
+}
+
+/* ---- console frame ------------------------------------------------------ */
+
+.gadmin-top {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid var(--line);
+  background: rgba(6, 9, 18, 0.86);
+  backdrop-filter: blur(14px);
+}
+.gadmin-top-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 12px 22px;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+.gadmin-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+/* Matches `.brand-logo` on the public site — same 52px height and the same
+   drop shadow, so the console reads as the same masthead rather than a
+   shrunken copy of it. */
+.gadmin-brand img {
+  height: 52px;
+  width: auto;
+  display: block;
+  filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.5));
+}
+.gadmin-brand span {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  padding-left: 12px;
+  border-left: 1px solid var(--line-gold);
+}
+
+.gadmin-nav {
+  display: flex;
+  gap: 6px;
+  margin-right: auto;
+}
+.gadmin-nav a {
+  padding: 7px 13px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--muted);
+  transition: 0.2s;
+}
+.gadmin-nav a:hover {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.04);
+}
+.gadmin-nav a.is-active {
+  color: var(--gold-soft);
+  background: rgba(212, 175, 55, 0.1);
+}
+
+.gadmin-who {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--muted-2);
+}
+.gadmin-who span {
+  max-width: 190px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gadmin-who button {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 11.5px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.gadmin-who button:hover:not(:disabled) {
+  border-color: var(--line-gold);
+  color: var(--gold-soft);
+}
+
+.gadmin-main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 34px 22px 80px;
+}
+
+.gadmin-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 34px;
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+
+.gadmin-empty,
+.gadmin-note {
+  color: var(--muted-2);
+  font-size: 13px;
+  text-align: center;
+  padding: 40px 0;
+}
+.gadmin-note {
+  padding: 22px 0 0;
+  font-size: 12px;
+}
+
+/* ---- stats -------------------------------------------------------------- */
+
+.gadmin-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 26px;
+}
+@media (max-width: 760px) {
+  .gadmin-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.gadmin-stat {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px 18px 15px;
+  background: linear-gradient(160deg, rgba(20, 30, 64, 0.4), rgba(10, 16, 38, 0.28));
+}
+.gadmin-stat-num {
+  display: block;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 34px;
+  line-height: 1;
+  color: var(--gold-soft);
+}
+.gadmin-stat-label {
+  display: block;
+  margin-top: 8px;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+
+/* ---- filters ------------------------------------------------------------ */
+
+.gadmin-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin-bottom: 20px;
+}
+.gadmin-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.gadmin-tab {
+  padding: 7px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.gadmin-tab:hover {
+  color: var(--ink);
+  border-color: var(--line-gold);
+}
+.gadmin-tab.is-active {
+  color: #14100a;
+  border-color: transparent;
+  background: var(--gold-grad);
+  font-weight: 600;
+}
+
+/* ---- submission rows ---------------------------------------------------- */
+
+.gadmin-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: opacity 0.2s;
+}
+.gadmin-list.is-busy {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.gadmin-row {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: linear-gradient(160deg, rgba(20, 30, 64, 0.34), rgba(10, 16, 38, 0.24));
+  overflow: hidden;
+  transition: 0.2s;
+}
+.gadmin-row:hover {
+  border-color: var(--line-gold);
+}
+.gadmin-row.is-archived {
+  opacity: 0.55;
+}
+
+.gadmin-row-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 15px 18px;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.gadmin-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--muted-2);
+}
+.gadmin-dot.is-new {
+  background: var(--gold);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.18);
+}
+.gadmin-dot.is-read {
+  background: var(--teal-soft);
+}
+
+.gadmin-row-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 500;
+}
+.gadmin-row-name em {
+  display: block;
+  font-style: normal;
+  font-size: 12px;
+  color: var(--muted-2);
+  margin-top: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gadmin-tag {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border: 1px solid var(--line-teal);
+  border-radius: 999px;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--teal-soft);
+}
+
+.gadmin-row-when {
+  flex-shrink: 0;
+  font-size: 11.5px;
+  color: var(--muted-2);
+}
+@media (max-width: 680px) {
+  .gadmin-row-when,
+  .gadmin-tag {
+    display: none;
+  }
+}
+
+.gadmin-chev {
+  flex-shrink: 0;
+  color: var(--muted-2);
+  transition: transform 0.2s;
+}
+.gadmin-chev.is-open {
+  transform: rotate(180deg);
+}
+
+.gadmin-row-body {
+  padding: 4px 18px 18px;
+  border-top: 1px solid var(--line);
+  margin-top: -1px;
+}
+
+.gadmin-dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px 20px;
+  padding: 16px 0;
+}
+.gadmin-dl dt {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+  margin-bottom: 3px;
+}
+.gadmin-dl dd {
+  font-size: 13.5px;
+}
+
+.gadmin-message {
+  border-left: 2px solid var(--line-gold);
+  padding: 4px 0 4px 16px;
+  margin: 6px 0 14px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--ink);
+  white-space: pre-wrap;
+}
+
+.gadmin-consents {
+  font-size: 11.5px;
+  color: var(--muted-2);
+  margin-bottom: 14px;
+}
+
+.gadmin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ---- mobile --------------------------------------------------------------
+   The console is a working tool, so the priority on a phone is that nothing
+   overflows and every control stays reachable with a thumb — not that the
+   desktop layout is preserved in miniature.
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 700px) {
+  .gadmin-top-inner {
+    flex-wrap: wrap;
+    gap: 10px 14px;
+    padding: 10px 16px;
+  }
+  /* Still clearly the GEMS masthead, just not half the height of the screen. */
+  .gadmin-brand img {
+    height: 40px;
+  }
+  /* Nav drops to its own full-width row under the brand and the account. */
+  .gadmin-nav {
+    order: 3;
+    width: 100%;
+    margin-right: 0;
+  }
+  .gadmin-who {
+    margin-left: auto;
+    gap: 8px;
+  }
+  .gadmin-who span {
+    max-width: 120px;
+    font-size: 11px;
+  }
+
+  .gadmin-main {
+    padding: 26px 16px 60px;
+  }
+  .gadmin-title {
+    font-size: 27px;
+    margin-bottom: 18px;
+  }
+
+  .gadmin-stat {
+    padding: 14px 14px 12px;
+  }
+  .gadmin-stat-num {
+    font-size: 27px;
+  }
+
+  .gadmin-row-head {
+    padding: 13px 14px;
+    gap: 11px;
+  }
+  .gadmin-row-body {
+    padding: 4px 14px 16px;
+  }
+  /* Full-width actions are far easier to hit than a row of small pills. */
+  .gadmin-actions .gadmin-btn-sm {
+    flex: 1 1 auto;
+    min-width: 44%;
+    padding: 11px 12px;
+  }
+}
+
+@media (max-width: 420px) {
+  .gadmin-login {
+    padding: 24px 14px;
+  }
+  .gadmin-login-card {
+    padding: 30px 20px 24px;
+  }
+  .gadmin-login-logo {
+    height: 60px;
+  }
+  .gadmin-brand span {
+    display: none; /* "Admin" label — the logo alone is enough this narrow. */
+  }
+}
+
+/* ---- orders ---------------------------------------------------------------
+   An order is money promised, so the amount is given the same weight as the
+   name rather than being buried in the expanded detail.
+   -------------------------------------------------------------------------- */
+
+.gadmin-amount{
+  flex-shrink:0;font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:20px;font-weight:700;color:var(--gold-soft);line-height:1;
+}
+
+/* Awaiting payment is the state that needs attention, so it gets the gold dot;
+   paid recedes to teal; cancelled is muted out entirely. */
+.gadmin-dot.is-order-awaiting-payment{background:var(--gold);box-shadow:0 0 0 3px rgba(212,175,55,0.18)}
+.gadmin-dot.is-order-paid{background:var(--teal-soft)}
+.gadmin-dot.is-order-cancelled{background:var(--muted-2)}
+.gadmin-row.is-order-cancelled{opacity:.55}
+.gadmin-row.is-order-cancelled .gadmin-amount{color:var(--muted-2);text-decoration:line-through}
+
+.gadmin-items{width:100%;border-collapse:collapse;margin:14px 0 4px;font-size:13.5px}
+.gadmin-items td{padding:8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.gadmin-items tr:last-child td{border-bottom:0}
+.gadmin-items-amt{text-align:right;white-space:nowrap;padding-left:18px;color:var(--ink)}
+.gadmin-qty{color:var(--gold-soft);font-weight:600;margin-right:2px}
+.gadmin-items-total td{
+  border-top:1px solid var(--line-gold);border-bottom:0;
+  padding-top:10px;font-weight:700;color:var(--gold-soft);
+}
+
+@media(max-width:680px){
+  .gadmin-amount{font-size:17px}
+}
+
+/* ---- selections -----------------------------------------------------------
+   Get Involved selections. Nothing is paid through GEMS, so the status is only
+   whether the team has answered: new is gold, replied teal, archived muted.
+   -------------------------------------------------------------------------- */
+
+.gadmin-dot.is-replied{background:var(--teal-soft)}
+.gadmin-row.is-sel-archived{opacity:.6}
+.gadmin-sdg{
+  display:inline-block;min-width:22px;padding:1px 5px;margin-right:8px;border-radius:5px;
+  font-size:11px;font-weight:700;color:#fff;text-align:center;
+}
+.gadmin-items-sub{display:block;font-size:12px;color:var(--muted-2);margin-top:2px}
